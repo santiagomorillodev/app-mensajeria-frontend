@@ -1,0 +1,14 @@
+{
+  "age": 22,
+  "avatar_url": "https://res.cloudinary.com/dyteo3qdh/image/upload/v1765580815/dybxjpj77vmy40jpg6xa.jpg",
+  "banner_url": "https://res.cloudinary.com/dyteo3qdh/image/upload/v1764683384/vwuom3wf7wai84hoto8t.jpg",
+  "created": "2026-08-05T19:35:50.486734-04:00",
+  "description": "Hola soy gaspi y soy un gatito gris",
+  "email": "gaspi@gmail.com",
+  "followers_count": 2,
+  "following_count": 2,
+  "id": 1,
+  "name": "gaspi",
+  "status": true,
+  "username": "gaspi"
+}

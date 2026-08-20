@@ -1,3 +1,14 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+
+.style-text-input{
+    color: white;
+    background: #262626;
+    padding-left: 0.75rem /* 12px */;
+    padding-right: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-radius: 1rem;
+    width: 90%;
+}
