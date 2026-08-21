@@ -1,4 +1,14 @@
-import { createDrawerNavigator } from '@react-navigation/drawer';
+import React from 'react';
+import { View } from 'react-native';
+import {
+  createDrawerNavigator,
+  DrawerContentScrollView,
+  DrawerItemList,
+  DrawerItem,
+} from '@react-navigation/drawer';
+import { Ionicons } from '@expo/vector-icons';
+import { useAuth } from '../contexts/TokenContext'; // Importa tu context si tienes método de logout
+
 import HomeScreen from '../screens/HomeScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import ProfileScreen from '../screens/ProfileScreen';
@@ -8,9 +18,48 @@ import ChatDetail from '../components/ChatDetail';
 
 const Drawer = createDrawerNavigator();
 
+// Componente personalizado para el menú
+function CustomDrawerContent(props) {
+  const { logout } = useAuth();
+
+  const handleLogout = async () => {
+    // 1. Limpias las credenciales en tu Context
+    if (logout) {
+      await logout();
+    }
+
+    // 2. Reseteas el Stack principal hacia la pantalla de Login
+    const rootNavigation = props.navigation.getParent();
+    if (rootNavigation) {
+      rootNavigation.reset({
+        index: 0,
+        routes: [{ name: 'Login' }],
+      });
+    }
+  };
+
+  return (
+    <View style={{ flex: 1 }}>
+      <DrawerContentScrollView {...props}>
+        <DrawerItemList {...props} />
+      </DrawerContentScrollView>
+
+      <View className="border-t border-neutral-800 p-4 pb-6">
+        <DrawerItem
+          label="Cerrar Sesión"
+          labelStyle={{ color: '#ef4444', fontWeight: '600', fontSize: 16 }}
+          icon={({ size }) => <Ionicons name="log-out-outline" size={size} color="#ef4444" />}
+          onPress={handleLogout}
+        />
+      </View>
+    </View>
+  );
+}
+
 export default function DrawerNavigator() {
   return (
     <Drawer.Navigator
+      drawerContent={(props) => <CustomDrawerContent {...props} />}
       screenOptions={{
         headerShown: true,
         headerStyle: {

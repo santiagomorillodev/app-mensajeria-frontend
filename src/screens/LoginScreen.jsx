@@ -10,8 +10,8 @@ export default function LoginScreen({ navigation }) {
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
   const [email, setEmail] = useState('');
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+  const [username, setUsername] = useState('gaspi');
+  const [password, setPassword] = useState('1234');
 
   // Estado para la modal de éxito
   const [showSuccessModal, setShowSuccessModal] = useState(false);

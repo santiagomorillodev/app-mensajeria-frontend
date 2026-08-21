@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
-import ModalChangeEmail from '../components/ModalChangeEmail';
-import ModalChangePassword from '../components/ModalChangePassword';
-import ModalChangeUsername from '../components/ModalChangeUsername';
+import ModalChangeEmail from '../Modal/ModalChangeEmail';
+import ModalChangePassword from '../Modal/ModalChangePassword';
+import ModalChangeUsername from '../Modal/ModalChangeUsername';
 import { useCurrentUser } from '../contexts/CurrentUserContext';
 import { useAuth } from '../contexts/TokenContext';
+import ModalDeleteAccount from '../Modal/ModalDeleteAccount';
 
 export default function SettingsScreen() {
   const { token, HOST } = useAuth();
@@ -19,7 +20,6 @@ export default function SettingsScreen() {
 
   return (
     <View className="flex-1 bg-neutral-900">
-      {/* Opción 1: Email */}
       <TouchableOpacity
         className="border-b border-neutral-800 px-4 py-4 active:bg-neutral-800/50"
         onPress={() => setActiveModal('email')}>
@@ -29,7 +29,6 @@ export default function SettingsScreen() {
         </Text>
       </TouchableOpacity>
 
-      {/* Opción 2: Password */}
       <TouchableOpacity
         className="border-b border-neutral-800 px-4 py-4 active:bg-neutral-800/50"
         onPress={() => setActiveModal('password')}>
@@ -39,7 +38,6 @@ export default function SettingsScreen() {
         </Text>
       </TouchableOpacity>
 
-      {/* Opción 3: Username */}
       <TouchableOpacity
         className="border-b border-neutral-800 px-4 py-4 active:bg-neutral-800/50"
         onPress={() => setActiveModal('username')}>
@@ -49,7 +47,15 @@ export default function SettingsScreen() {
         </Text>
       </TouchableOpacity>
 
-      {/* Modales */}
+      <TouchableOpacity
+        className="border-b border-neutral-800 px-4 py-4 active:bg-neutral-800/50"
+        onPress={() => setActiveModal('deleteAccount')}>
+        <Text className="text-lg font-semibold text-white">Eliminar cuenta</Text>
+        <Text className="mt-1 text-sm text-neutral-400">
+          Aqui puedes borrar permanentemente tu cuenta
+        </Text>
+      </TouchableOpacity>
+
       <ModalChangeEmail
         visible={activeModal === 'email'}
         name={userName}
@@ -70,6 +76,13 @@ export default function SettingsScreen() {
       <ModalChangeUsername
         visible={activeModal === 'username'}
         username={userName}
+        token={token}
+        host={HOST}
+        onClose={handleCloseModal}
+      />
+      <ModalDeleteAccount
+        visible={activeModal === 'deleteAccount'}
+        username={currentUser.username}
         token={token}
         host={HOST}
         onClose={handleCloseModal}

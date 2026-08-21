@@ -5,8 +5,8 @@ const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(null);
-  // const HOST = 'https://app-mensajeria-backend.onrender.com/api/v1/';
-  const HOST = 'http://10.0.2.2:8000/api/v1/';
+  const HOST = 'https://app-mensajeria-backend.onrender.com/api/v1/';
+  // const HOST = 'http://10.0.2.2:8000/api/v1/';
 
   // Derivamos el userId directamente en cada render sin usar useEffect ni useState
   let userId = null;
