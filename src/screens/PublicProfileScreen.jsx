@@ -37,7 +37,6 @@ export default function PublicProfileScreen({ route }) {
 
         const data = await response.json();
         setPublicUser(data);
-        console.log(data);
       } catch (error) {
         console.error(`Error: ${error}`);
       } finally {
@@ -46,7 +45,7 @@ export default function PublicProfileScreen({ route }) {
     }
 
     fetchUser();
-  }, [id]);
+  }, [id, HOST, token]);
 
   const handleLike = async (postId) => {
     try {
@@ -132,8 +131,6 @@ export default function PublicProfileScreen({ route }) {
     }
   };
 
-  console.log(publicUser);
-
   const renderProfileHeader = () => (
     <View>
       <ImageBackground
@@ -212,7 +209,6 @@ export default function PublicProfileScreen({ route }) {
         renderItem={({ item }) => {
           const isLiked = item.is_liked === true;
 
-          console.log(`\n\n\n${item.is_liked}\n\n\n`);
           return (
             <View className="mb-8 gap-3 px-4">
               <View className="flex-row items-center">

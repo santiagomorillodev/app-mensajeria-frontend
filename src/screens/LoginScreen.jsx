@@ -1,30 +1,33 @@
 import { useState } from 'react';
-import { View, Text, Pressable, StatusBar, TouchableOpacity, Modal } from 'react-native';
+import {
+  ActivityIndicator,
+  View,
+  Text,
+  Pressable,
+  StatusBar,
+  TouchableOpacity,
+  Modal,
+} from 'react-native';
 import { TextInput } from 'react-native-gesture-handler';
 import { useAuth } from '../contexts/TokenContext';
 
 export default function LoginScreen({ navigation }) {
-  // Estados para Login y Registro
   const [name, setName] = useState('');
   const [day, setDay] = useState('');
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
   const [email, setEmail] = useState('');
-  const [username, setUsername] = useState('gaspi');
-  const [password, setPassword] = useState('1234');
-
-  // Estado para la modal de éxito
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [showSuccessModal, setShowSuccessModal] = useState(false);
-
   const [isLoginView, setIsLoginView] = useState(true);
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
   const { login, HOST } = useAuth();
 
-  // Funciones para restringir la entrada a solo dígitos
   const handleDayChange = (text) => setDay(text.replace(/[^0-9]/g, ''));
   const handleMonthChange = (text) => setMonth(text.replace(/[^0-9]/g, ''));
   const handleYearChange = (text) => setYear(text.replace(/[^0-9]/g, ''));
 
-  // Cálculo de edad exacta
   const calculateAge = (d, m, y) => {
     const dayNum = parseInt(d, 10);
     const monthNum = parseInt(m, 10);
@@ -48,9 +51,18 @@ export default function LoginScreen({ navigation }) {
 
   const calculatedAge = calculateAge(day, month, year);
 
-  // Petición de Login
   async function handleLogin() {
+    if (isLoggingIn) return;
+
+    if (!username.trim() || !password.trim()) {
+      console.error('Debes completar usuario y contraseña');
+      return;
+    }
+
+    setIsLoggingIn(true);
+
     const formData = new FormData();
+
     formData.append('username', username);
     formData.append('password', password);
 
@@ -62,25 +74,26 @@ export default function LoginScreen({ navigation }) {
 
       if (response.ok) {
         const data = await response.json();
-        login(data);
-        navigation.replace('MainApp');
+
+        await login(data);
       } else {
         const errorData = await response.json();
-        console.error('Login fallido:', errorData);
+
+        console.error('❌ Login fallido:', errorData);
       }
     } catch (error) {
-      console.error('Error de red en Login:', error);
+      console.error('❌ Error de red en Login:', error);
+    } finally {
+      setIsLoggingIn(false);
     }
   }
 
-  // Petición de Registro alineada con UserCreate
   async function handleRegister() {
     if (calculatedAge === null) {
       console.error('Proporciona una fecha válida para calcular la edad');
       return;
     }
 
-    // Payload exacto según UserCreate de Pydantic
     const payload = {
       name,
       age: calculatedAge,
@@ -97,7 +110,6 @@ export default function LoginScreen({ navigation }) {
       });
 
       if (response.status === 200 || response.status === 201) {
-        // Muestra la modal cuando el backend crea el usuario con éxito
         setShowSuccessModal(true);
       } else {
         const errorData = await response.json();
@@ -110,14 +122,13 @@ export default function LoginScreen({ navigation }) {
 
   const handleCloseModalAndGoToLogin = () => {
     setShowSuccessModal(false);
-    setIsLoginView(true); // Cambia a la vista de login
+    setIsLoginView(true);
   };
 
   return (
     <View className="flex-1 items-center justify-center bg-neutral-900 p-5">
       <StatusBar barStyle="light-content" backgroundColor="#171717" />
 
-      {/* MODAL DE ÉXITO AL REGISTRAR */}
       <Modal
         animationType="fade"
         transparent={true}
@@ -146,7 +157,6 @@ export default function LoginScreen({ navigation }) {
       </Modal>
 
       {isLoginView ? (
-        /* VISTA DE INICIO DE SESIÓN */
         <View className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-md">
           <Text className="mb-6 text-center text-2xl font-bold">Iniciar Sesión</Text>
 
@@ -178,13 +188,23 @@ export default function LoginScreen({ navigation }) {
           </View>
 
           <Pressable
-            className="mb-2 mt-5 w-full items-center rounded-lg bg-blue-500 py-3 active:bg-blue-700"
-            onPress={handleLogin}>
-            <Text className="font-semibold text-white">Ingresar</Text>
+            className={`mb-2 mt-5 w-full items-center rounded-lg py-3 ${
+              isLoggingIn ? 'bg-blue-400' : 'bg-blue-500 active:bg-blue-700'
+            }`}
+            onPress={handleLogin}
+            disabled={isLoggingIn}>
+            {isLoggingIn ? (
+              <View className="flex-row items-center">
+                <ActivityIndicator size="small" color="white" />
+
+                <Text className="ml-2 font-semibold text-white">Iniciando sesión...</Text>
+              </View>
+            ) : (
+              <Text className="font-semibold text-white">Ingresar</Text>
+            )}
           </Pressable>
         </View>
       ) : (
-        /* VISTA DE REGISTRO */
         <View className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-md">
           <Text className="mb-6 text-center text-2xl font-bold">Crear Cuenta</Text>
 

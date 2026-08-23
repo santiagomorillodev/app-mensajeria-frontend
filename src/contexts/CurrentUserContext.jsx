@@ -30,7 +30,7 @@ export function CurrentUserProvider({ children }) {
     }
 
     fetchCurrentUser();
-  }, [token]);
+  }, [token, HOST]);
 
   return (
     <CurrentUserContext.Provider value={{ currentUser, setCurrentUser }}>

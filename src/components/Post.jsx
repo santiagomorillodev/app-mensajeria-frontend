@@ -26,7 +26,6 @@ export default function Post({ avatar_url, id, name, postUrl, likes, content, on
           <Text className="text-xl font-bold text-white">{name}</Text>
         </View>
 
-        {/* CORRECCIÓN 1: Ahora abrimos el modal local con setDeleteModal(true) */}
         <TouchableOpacity onPress={() => setDeleteModal(true)}>
           <Ionicons name="trash" size={24} color="#fff" className="p-3" />
         </TouchableOpacity>
@@ -52,7 +51,6 @@ export default function Post({ avatar_url, id, name, postUrl, likes, content, on
 
       {content && <Text className="ml-3 text-white">{content}</Text>}
 
-      {/* CORRECCIÓN 2: Estructura del Modal para Bottom Sheet limpia */}
       <Modal
         animationType="slide"
         transparent={true}
@@ -60,7 +58,6 @@ export default function Post({ avatar_url, id, name, postUrl, likes, content, on
         onRequestClose={() => setDeleteModal(false)}>
         <View className="flex-1 justify-end bg-black/70">
           <View className="elevation-5 z-10 w-full gap-4 rounded-t-3xl bg-neutral-800 p-6 pb-8">
-            {/* Tirador/Indicador superior opcional para diseño */}
             <View className="mb-1 h-1.5 w-12 self-center rounded-full bg-neutral-600" />
 
             {postUrl !== null && postUrl !== undefined ? (

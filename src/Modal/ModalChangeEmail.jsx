@@ -17,7 +17,6 @@ export default function ModalChangeEmail({ name, visible, onClose, email, token,
   const [password, setPassword] = useState('');
   const [error, setError] = useState(false);
 
-  // Limpia los campos antes de cerrar
   const handleClose = () => {
     setCurrentEmail('');
     setNewEmail('');
@@ -58,24 +57,18 @@ export default function ModalChangeEmail({ name, visible, onClose, email, token,
 
   return (
     <Modal animationType="slide" transparent={true} visible={visible} onRequestClose={handleClose}>
-      {/* KeyboardAvoidingView para que el teclado no tape los inputs en iOS */}
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         className="flex-1">
-        {/* Fondo oscuro semitransparente que permite cerrar al tocar fuera */}
         <Pressable className="flex-1 justify-end bg-black/60" onPress={handleClose}>
-          {/* Contenido de la Modal (Bottom Sheet) */}
           <Pressable
             className="rounded-t-3xl border-t border-neutral-800 bg-neutral-900 p-6 shadow-2xl"
-            onPress={(e) => e.stopPropagation()} // Evita cerrar al presionar el contenido
-          >
-            {/* Indicador superior deslizable */}
+            onPress={(e) => e.stopPropagation()}>
             <View className="mb-4 items-center">
               <View className="h-1.5 w-12 rounded-full bg-neutral-700" />
             </View>
 
             <ScrollView showsVerticalScrollIndicator={false}>
-              {/* Encabezado */}
               <View className="mb-6 gap-2">
                 <Text className="text-sm font-semibold text-neutral-400">{name} • Nexus</Text>
                 <Text className="text-2xl font-bold text-white">Cambio de Email</Text>
@@ -85,7 +78,6 @@ export default function ModalChangeEmail({ name, visible, onClose, email, token,
                 </Text>
               </View>
 
-              {/* Formulario */}
               <View className="gap-4">
                 <View>
                   <Text className="mb-1.5 text-xs font-medium text-neutral-300">Correo actual</Text>
@@ -130,7 +122,6 @@ export default function ModalChangeEmail({ name, visible, onClose, email, token,
                 </View>
               </View>
 
-              {/* Botones de acción */}
               <View className="mt-8 gap-3">
                 <TouchableOpacity
                   className="rounded-2xl bg-blue-600 py-4 active:bg-blue-700"

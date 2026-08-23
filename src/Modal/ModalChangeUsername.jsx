@@ -39,7 +39,6 @@ export default function ModalChangeUsername({ username, visible, onClose, token,
         throw new Error('Error al cambiar el email del usuario');
       }
 
-      console.log(response.status);
       setNewUsername('');
       setCurrentUser((prev) => ({
         ...prev,
@@ -59,13 +58,11 @@ export default function ModalChangeUsername({ username, visible, onClose, token,
           <Pressable
             className="rounded-t-3xl border-t border-neutral-800 bg-neutral-900 p-6 shadow-2xl"
             onPress={(e) => e.stopPropagation()}>
-            {/* Indicador superior */}
             <View className="mb-4 items-center">
               <View className="h-1.5 w-12 rounded-full bg-neutral-700" />
             </View>
 
             <ScrollView showsVerticalScrollIndicator={false}>
-              {/* Encabezado */}
               <View className="mb-6 gap-2">
                 <Text className="text-sm font-semibold text-neutral-400">{username} • Nexus</Text>
                 <Text className="text-2xl font-bold text-white">Cambiar Nombre de Usuario</Text>
@@ -74,7 +71,6 @@ export default function ModalChangeUsername({ username, visible, onClose, token,
                 </Text>
               </View>
 
-              {/* Formulario */}
               <View className="gap-4">
                 <View>
                   <Text className="mb-1.5 text-xs font-medium text-neutral-300">
@@ -92,7 +88,6 @@ export default function ModalChangeUsername({ username, visible, onClose, token,
                 </View>
               </View>
 
-              {/* Botones de acción */}
               <View className="mt-8 gap-3">
                 <TouchableOpacity
                   className="rounded-2xl bg-blue-600 py-4 active:bg-blue-700"

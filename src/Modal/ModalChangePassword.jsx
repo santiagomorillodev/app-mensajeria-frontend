@@ -44,8 +44,6 @@ export default function ModalChangePassword({ name, visible, onClose, host }) {
         throw new Error('Error al cambiar la contraseña');
       }
 
-      console.log(response.status);
-
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
@@ -54,7 +52,6 @@ export default function ModalChangePassword({ name, visible, onClose, host }) {
     }
   };
 
-  // http://localhost:8000/api/v1/update/password
   return (
     <Modal animationType="slide" transparent={true} visible={visible} onRequestClose={handleClose}>
       <KeyboardAvoidingView
@@ -64,13 +61,11 @@ export default function ModalChangePassword({ name, visible, onClose, host }) {
           <Pressable
             className="rounded-t-3xl border-t border-neutral-800 bg-neutral-900 p-6 shadow-2xl"
             onPress={(e) => e.stopPropagation()}>
-            {/* Indicador superior */}
             <View className="mb-4 items-center">
               <View className="h-1.5 w-12 rounded-full bg-neutral-700" />
             </View>
 
             <ScrollView showsVerticalScrollIndicator={false}>
-              {/* Encabezado */}
               <View className="mb-6 gap-2">
                 <Text className="text-sm font-semibold text-neutral-400">{name} • Nexus</Text>
                 <Text className="text-2xl font-bold text-white">Cambiar Contraseña</Text>
@@ -80,7 +75,6 @@ export default function ModalChangePassword({ name, visible, onClose, host }) {
                 </Text>
               </View>
 
-              {/* Formulario */}
               <View className="gap-4">
                 <View>
                   <Text className="mb-1.5 text-xs font-medium text-neutral-300">
@@ -131,7 +125,6 @@ export default function ModalChangePassword({ name, visible, onClose, host }) {
                 </View>
               </View>
 
-              {/* Botones de acción */}
               <View className="mt-8 gap-3">
                 <TouchableOpacity
                   className="rounded-2xl bg-blue-600 py-4 active:bg-blue-700"

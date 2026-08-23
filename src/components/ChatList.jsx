@@ -11,13 +11,8 @@ export default function ChatList({ searchQuery = '' }) {
   const { token, HOST } = useAuth();
   const { conversations } = useWebSocket();
   const [chats, setChats] = useState([]);
-
-  // NUEVO ESTADO: Arreglo de destinatarios seleccionados
   const [selectedRecipientIds, setSelectedRecipientIds] = useState([]);
 
-  // ==========================================================
-  // CARGA INICIAL REST & WEBSOCKET
-  // ==========================================================
   useEffect(() => {
     async function fetchChats() {
       try {
@@ -36,16 +31,13 @@ export default function ChatList({ searchQuery = '' }) {
       }
     }
     if (token) fetchChats();
-  }, [token]);
+  }, [token, HOST]);
 
   useEffect(() => {
     if (!Array.isArray(conversations)) return;
     setChats(conversations);
   }, [conversations]);
 
-  // ==========================================================
-  // FILTRADO
-  // ==========================================================
   const filteredChats = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     const sortedChats = [...chats].sort((a, b) => {
@@ -68,9 +60,6 @@ export default function ChatList({ searchQuery = '' }) {
     });
   }, [chats, searchQuery]);
 
-  // ==========================================================
-  // LÓGICA DE SELECCIÓN Y ELIMINACIÓN
-  // ==========================================================
   const toggleSelection = (recipientId) => {
     setSelectedRecipientIds((prev) => {
       if (prev.includes(recipientId)) {
@@ -90,16 +79,14 @@ export default function ChatList({ searchQuery = '' }) {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
         },
-        // Enviamos el arreglo al nuevo endpoint
         body: JSON.stringify({ recipient_ids: selectedRecipientIds }),
       });
 
       if (response.ok) {
-        // Limpiamos visualmente los chats eliminados del estado local
         setChats((prevChats) =>
           prevChats.filter((chat) => !selectedRecipientIds.includes(chat.recipient_id))
         );
-        setSelectedRecipientIds([]); // Salimos del modo selección
+        setSelectedRecipientIds([]);
       } else {
         Alert.alert('Error', 'No se pudieron eliminar las conversaciones.');
       }
@@ -108,9 +95,6 @@ export default function ChatList({ searchQuery = '' }) {
     }
   };
 
-  // ==========================================================
-  // ITEM
-  // ==========================================================
   const renderChatItem = ({ item }) => {
     const lastMessage = item.last_message;
     const lastMessageContent =
@@ -125,7 +109,6 @@ export default function ChatList({ searchQuery = '' }) {
       });
     }
 
-    // Verificamos si este chat está seleccionado
     const isSelected = selectedRecipientIds.includes(item.recipient_id);
 
     return (
@@ -133,10 +116,8 @@ export default function ChatList({ searchQuery = '' }) {
         onLongPress={() => toggleSelection(item.recipient_id)}
         onPress={() => {
           if (isSelectionMode) {
-            // Si estamos seleccionando, un toque normal selecciona/deselecciona
             toggleSelection(item.recipient_id);
           } else {
-            // Si no, navega al chat
             navigation.navigate('ChatDetail', {
               id: item.conversation_id,
               name: item.name,
@@ -182,7 +163,6 @@ export default function ChatList({ searchQuery = '' }) {
 
   return (
     <View className="flex-1 bg-neutral-900">
-      {/* HEADER DE SELECCIÓN (Aparece solo si hay chats seleccionados) */}
       {isSelectionMode && (
         <View className="flex-row items-center justify-between bg-blue-900 px-4 py-3 shadow-md">
           <View className="flex-row items-center">

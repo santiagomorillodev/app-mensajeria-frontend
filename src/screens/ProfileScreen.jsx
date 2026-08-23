@@ -17,7 +17,6 @@ import {
 import { useAuth } from '../contexts/TokenContext';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
-
 import { File } from 'expo-file-system';
 import Post from '../components/Post';
 import ModalConfirmation from '../Modal/ModalConfirmation';
@@ -33,68 +32,63 @@ export default function ProfileScreen() {
   const [postContent, setPostContent] = useState('');
   const [postImage, setPostImage] = useState(null);
   const [creatingPost, setCreatingPost] = useState(false);
-
-  // Estados para el Modal de Confirmación
   const [visibility, setVisibility] = useState(false);
   const [message, setMessage] = useState('');
 
-  // Función auxiliar para activar la modal con un mensaje
   const triggerSuccessModal = (msg) => {
     setMessage(msg);
     setVisibility(true);
   };
 
-  const fetchDataUser = async () => {
-    try {
-      if (!token) return;
-
-      const response = await fetch(`${HOST}me`, {
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      if (!response.ok) {
-        throw new Error('Error al obtener la información del usuario');
-      }
-
-      const data = await response.json();
-      setDataUser(data);
-    } catch (error) {
-      console.error('❌ Error obteniendo usuario:', error);
-    }
-  };
-
-  const fetchPosts = async () => {
-    if (!userId) return;
-
-    try {
-      setLoading(true);
-      const response = await fetch(`${HOST}post/${userId}`);
-
-      if (!response.ok) {
-        if (response.status === 404) {
-          setPosts([]);
-          return;
-        }
-        throw new Error('Error al obtener las publicaciones');
-      }
-
-      const data = await response.json();
-      setPosts(Array.isArray(data) ? data : []);
-    } catch (error) {
-      console.error('❌ Error obteniendo posts:', error);
-      setPosts([]);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
+    let isMounted = true;
+
+    const fetchDataUser = async () => {
+      try {
+        if (!token) return;
+        const response = await fetch(`${HOST}me`, {
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        if (!response.ok) throw new Error('Error al obtener la información del usuario');
+        const data = await response.json();
+        if (isMounted) setDataUser(data);
+      } catch (error) {
+        console.error('❌ Error obteniendo usuario:', error);
+      }
+    };
+
+    const fetchPosts = async () => {
+      if (!userId) return;
+      try {
+        if (isMounted) setLoading(true);
+        const response = await fetch(`${HOST}post/${userId}`);
+        if (!response.ok) {
+          if (response.status === 404) {
+            if (isMounted) setPosts([]);
+            return;
+          }
+          throw new Error('Error al obtener las publicaciones');
+        }
+        const data = await response.json();
+        if (isMounted) setPosts(Array.isArray(data) ? data : []);
+      } catch (error) {
+        console.error('❌ Error obteniendo posts:', error);
+        if (isMounted) setPosts([]);
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    };
+
     fetchDataUser();
     fetchPosts();
-  }, [token, userId, HOST]);
+
+    return () => {
+      isMounted = false;
+    };
+  }, [HOST, token, userId]);
 
   const imageToBase64 = async (uri) => {
     try {
@@ -110,7 +104,6 @@ export default function ProfileScreen() {
   const handlePickAndUpload = async (type) => {
     try {
       const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
-
       if (!permissionResult.granted) {
         Alert.alert('Permisos requeridos', 'Se necesitan permisos para acceder a la galería.');
         return;
@@ -123,9 +116,7 @@ export default function ProfileScreen() {
         quality: 0.7,
       });
 
-      if (result.canceled || !result.assets || result.assets.length === 0) {
-        return;
-      }
+      if (result.canceled || !result.assets || result.assets.length === 0) return;
 
       const asset = result.assets[0];
       setUpdatingImage(true);
@@ -135,28 +126,21 @@ export default function ProfileScreen() {
       const imageBase64 = `data:${mimeType};base64,${base64}`;
 
       const endpoint = type === 'avatar' ? 'avatar' : 'banner';
-      const uploadUrl = `${HOST}${endpoint}`;
-
-      const response = await fetch(uploadUrl, {
+      const response = await fetch(`${HOST}${endpoint}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({
-          image_base64: imageBase64,
-        }),
+        body: JSON.stringify({ image_base64: imageBase64 }),
       });
 
       const responseText = await response.text();
       let data = {};
-
       try {
         data = JSON.parse(responseText);
-      } catch {
-        console.log('⚠️ Respuesta no JSON');
-      }
+      } catch {}
 
       if (!response.ok) {
         throw new Error(
@@ -179,8 +163,6 @@ export default function ProfileScreen() {
       }
 
       setShowModal(false);
-
-      // Modal de éxito para perfil o banner
       triggerSuccessModal(type === 'avatar' ? 'Foto de perfil actualizada' : 'Banner actualizado');
     } catch (error) {
       console.error(`❌ Error actualizando ${type}:`, error);
@@ -193,7 +175,6 @@ export default function ProfileScreen() {
   const handlePickPostImage = async () => {
     try {
       const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
-
       if (!permissionResult.granted) {
         Alert.alert('Permisos requeridos', 'Se necesitan permisos para acceder a la galería.');
         return;
@@ -206,12 +187,8 @@ export default function ProfileScreen() {
         quality: 0.7,
       });
 
-      if (result.canceled || !result.assets || result.assets.length === 0) {
-        return;
-      }
-
-      const asset = result.assets[0];
-      setPostImage(asset);
+      if (result.canceled || !result.assets || result.assets.length === 0) return;
+      setPostImage(result.assets[0]);
     } catch (error) {
       console.error('❌ Error seleccionando imagen:', error);
       Alert.alert('Error', 'No se pudo seleccionar la imagen.');
@@ -221,7 +198,6 @@ export default function ProfileScreen() {
   const handleCreatePost = async () => {
     try {
       const cleanContent = postContent.trim();
-
       if (!cleanContent && !postImage) {
         Alert.alert('Post vacío', 'Escribe algo o selecciona una imagen.');
         return;
@@ -236,29 +212,21 @@ export default function ProfileScreen() {
         imageBase64 = `data:${mimeType};base64,${base64}`;
       }
 
-      const createPostUrl = `${HOST}post/create`;
-
-      const response = await fetch(createPostUrl, {
+      const response = await fetch(`${HOST}post/create`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({
-          content: cleanContent,
-          image_base64: imageBase64,
-        }),
+        body: JSON.stringify({ content: cleanContent, image_base64: imageBase64 }),
       });
 
       const responseText = await response.text();
       let data = {};
-
       try {
         data = JSON.parse(responseText);
-      } catch {
-        console.log('⚠️ Respuesta no JSON');
-      }
+      } catch {}
 
       if (!response.ok) {
         throw new Error(
@@ -273,8 +241,6 @@ export default function ProfileScreen() {
       setPostContent('');
       setPostImage(null);
       setShowCreatePostModal(false);
-
-      // Modal de éxito al crear post
       triggerSuccessModal('Post publicado correctamente');
     } catch (error) {
       console.error('❌ Error creando post:', error);
@@ -295,13 +261,9 @@ export default function ProfileScreen() {
         },
       });
 
-      if (!response.ok) {
-        throw new Error('Error al eliminar la publicación');
-      }
+      if (!response.ok) throw new Error('Error al eliminar la publicación');
 
       setPosts((prevPosts) => prevPosts.filter((post) => post.id !== idPost));
-
-      // Modal de éxito al eliminar post
       triggerSuccessModal('Publicación eliminada correctamente');
     } catch (e) {
       console.error(`Error: ${e}`);
@@ -309,7 +271,133 @@ export default function ProfileScreen() {
     }
   };
 
-  const renderProfileHeader = () => (
+  return (
+    <View className="flex-1 bg-neutral-900">
+      <FlatList
+        data={posts}
+        keyExtractor={(item, index) => item.id?.toString() || index.toString()}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 40 }}
+        ListHeaderComponent={
+          <ProfileHeader
+            dataUser={dataUser}
+            loading={loading}
+            showModal={showModal}
+            setShowModal={setShowModal}
+            showCreatePostModal={showCreatePostModal}
+            setShowCreatePostModal={setShowCreatePostModal}
+            updatingImage={updatingImage}
+            handlePickAndUpload={handlePickAndUpload}
+          />
+        }
+        ListEmptyComponent={
+          !loading ? (
+            <Text className="mt-4 text-center text-gray-400">No hay publicaciones todavía.</Text>
+          ) : null
+        }
+        renderItem={({ item }) => (
+          <Post
+            id={item.id}
+            avatar_url={dataUser.avatar_url}
+            name={dataUser.name}
+            postUrl={item.url}
+            likes={item.likes}
+            content={item.content}
+            onDelete={handleDelete}
+          />
+        )}
+      />
+
+      <Modal
+        animationType="slide"
+        transparent={true}
+        visible={showCreatePostModal}
+        onRequestClose={() => {
+          if (!creatingPost) setShowCreatePostModal(false);
+        }}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          enabled={true}
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
+          style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.7)' }}>
+          <View className="rounded-t-3xl bg-neutral-800 p-5">
+            <View className="mb-5 flex-row items-center justify-between">
+              <Text className="text-xl font-bold text-white">Crear publicación</Text>
+              <TouchableOpacity
+                disabled={creatingPost}
+                onPress={() => setShowCreatePostModal(false)}>
+                <Ionicons name="close" size={28} color="#fff" />
+              </TouchableOpacity>
+            </View>
+
+            <TextInput
+              value={postContent}
+              onChangeText={setPostContent}
+              placeholder="¿Qué estás pensando?"
+              placeholderTextColor="#9ca3af"
+              multiline={true}
+              textAlignVertical="top"
+              className="mb-4 min-h-32 rounded-xl bg-neutral-700 p-4 text-base text-white"
+              editable={!creatingPost}
+            />
+
+            {postImage && (
+              <View className="mb-4">
+                <View className="relative">
+                  <Image
+                    source={{ uri: postImage.uri }}
+                    className="h-60 w-full rounded-xl"
+                    resizeMode="cover"
+                  />
+                  <TouchableOpacity
+                    className="absolute right-2 top-2 h-9 w-9 items-center justify-center rounded-full bg-black/70"
+                    onPress={() => setPostImage(null)}
+                    disabled={creatingPost}>
+                    <Ionicons name="close" size={22} color="#fff" />
+                  </TouchableOpacity>
+                </View>
+              </View>
+            )}
+
+            <View className="flex-row gap-3">
+              <TouchableOpacity
+                className="flex-1 flex-row items-center justify-center rounded-xl bg-neutral-700 py-3"
+                onPress={handlePickPostImage}
+                disabled={creatingPost}>
+                <Ionicons name="image-outline" size={22} color="#fff" />
+                <Text className="ml-2 font-semibold text-white">Imagen</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                className="flex-1 items-center justify-center rounded-xl bg-blue-500 py-3"
+                onPress={handleCreatePost}
+                disabled={creatingPost}>
+                {creatingPost ? (
+                  <ActivityIndicator color="#fff" />
+                ) : (
+                  <Text className="font-bold text-white">Publicar</Text>
+                )}
+              </TouchableOpacity>
+            </View>
+          </View>
+        </KeyboardAvoidingView>
+      </Modal>
+
+      <ModalConfirmation visibility={visibility} setVisibility={setVisibility} message={message} />
+    </View>
+  );
+}
+
+function ProfileHeader({
+  dataUser,
+  loading,
+  showModal,
+  setShowModal,
+  setShowCreatePostModal,
+  updatingImage,
+  handlePickAndUpload,
+}) {
+  return (
     <View>
       <Modal
         animationType="fade"
@@ -319,15 +407,11 @@ export default function ProfileScreen() {
         <View className="flex-1 items-center justify-center bg-black/70 p-5">
           <View className="w-full max-w-sm gap-4 rounded-2xl bg-neutral-800 p-6">
             <ImageBackground
-              source={{
-                uri: dataUser.banner_url,
-              }}
+              source={{ uri: dataUser.banner_url }}
               resizeMode="cover"
               className="h-44 w-full items-center justify-end overflow-hidden rounded-xl p-4">
               <Image
-                source={{
-                  uri: dataUser.avatar_url,
-                }}
+                source={{ uri: dataUser.avatar_url }}
                 className="h-24 w-24 rounded-full border-2 border-white bg-slate-700"
               />
             </ImageBackground>
@@ -366,96 +450,13 @@ export default function ProfileScreen() {
         </View>
       </Modal>
 
-      <Modal
-        animationType="slide"
-        transparent={true}
-        visible={showCreatePostModal}
-        onRequestClose={() => {
-          if (!creatingPost) {
-            setShowCreatePostModal(false);
-          }
-        }}>
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-          className="flex-1 justify-end bg-black/70">
-          <View className="rounded-t-3xl bg-neutral-800 p-5">
-            <View className="mb-5 flex-row items-center justify-between">
-              <Text className="text-xl font-bold text-white">Crear publicación</Text>
-
-              <TouchableOpacity
-                disabled={creatingPost}
-                onPress={() => setShowCreatePostModal(false)}>
-                <Ionicons name="close" size={28} color="#fff" />
-              </TouchableOpacity>
-            </View>
-
-            <TextInput
-              value={postContent}
-              onChangeText={setPostContent}
-              placeholder="¿Qué estás pensando?"
-              placeholderTextColor="#9ca3af"
-              multiline={true}
-              textAlignVertical="top"
-              className="mb-4 min-h-32 rounded-xl bg-neutral-700 p-4 text-base text-white"
-              editable={!creatingPost}
-            />
-
-            {postImage && (
-              <View className="mb-4">
-                <View className="relative">
-                  <Image
-                    source={{
-                      uri: postImage.uri,
-                    }}
-                    className="h-60 w-full rounded-xl"
-                    resizeMode="cover"
-                  />
-
-                  <TouchableOpacity
-                    className="absolute right-2 top-2 h-9 w-9 items-center justify-center rounded-full bg-black/70"
-                    onPress={() => setPostImage(null)}
-                    disabled={creatingPost}>
-                    <Ionicons name="close" size={22} color="#fff" />
-                  </TouchableOpacity>
-                </View>
-              </View>
-            )}
-
-            <View className="flex-row gap-3">
-              <TouchableOpacity
-                className="flex-1 flex-row items-center justify-center rounded-xl bg-neutral-700 py-3"
-                onPress={handlePickPostImage}
-                disabled={creatingPost}>
-                <Ionicons name="image-outline" size={22} color="#fff" />
-                <Text className="ml-2 font-semibold text-white">Imagen</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                className="flex-1 items-center justify-center rounded-xl bg-blue-500 py-3"
-                onPress={handleCreatePost}
-                disabled={creatingPost}>
-                {creatingPost ? (
-                  <ActivityIndicator color="#fff" />
-                ) : (
-                  <Text className="font-bold text-white">Publicar</Text>
-                )}
-              </TouchableOpacity>
-            </View>
-          </View>
-        </KeyboardAvoidingView>
-      </Modal>
-
       <ImageBackground
-        source={{
-          uri: dataUser.banner_url,
-        }}
+        source={{ uri: dataUser.banner_url }}
         resizeMode="cover"
         className="h-48 w-full justify-end overflow-hidden p-4">
         <TouchableOpacity onPress={() => setShowModal(true)}>
           <Image
-            source={{
-              uri: dataUser.avatar_url,
-            }}
+            source={{ uri: dataUser.avatar_url }}
             className="mr-3 h-32 w-32 rounded-full border-2 border-neutral-900 bg-slate-700"
           />
         </TouchableOpacity>
@@ -486,7 +487,6 @@ export default function ProfileScreen() {
 
         <View className="mb-3 flex-row items-center justify-between border-b border-gray-400 pb-2">
           <Text className="text-xl font-bold text-white">Post</Text>
-
           <TouchableOpacity onPress={() => setShowCreatePostModal(true)}>
             <Ionicons name="add-circle-outline" size={30} color="#fff" />
           </TouchableOpacity>
@@ -494,39 +494,6 @@ export default function ProfileScreen() {
 
         {loading && <ActivityIndicator size="small" color="#9ca3af" className="mt-4" />}
       </View>
-    </View>
-  );
-
-  return (
-    <View className="flex-1 bg-neutral-900">
-      <FlatList
-        data={posts}
-        keyExtractor={(item, index) => item.id?.toString() || index.toString()}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{
-          paddingBottom: 40,
-        }}
-        ListHeaderComponent={renderProfileHeader}
-        ListEmptyComponent={
-          !loading ? (
-            <Text className="mt-4 text-center text-gray-400">No hay publicaciones todavía.</Text>
-          ) : null
-        }
-        renderItem={({ item }) => (
-          <Post
-            id={item.id}
-            avatar_url={dataUser.avatar_url}
-            name={dataUser.name}
-            postUrl={item.url}
-            likes={item.likes}
-            content={item.content}
-            onDelete={handleDelete}
-          />
-        )}
-      />
-
-      {/* Modal de confirmación global para la pantalla */}
-      <ModalConfirmation visibility={visibility} setVisibility={setVisibility} message={message} />
     </View>
   );
 }

@@ -15,13 +15,11 @@ export const WebSocketProvider = ({ children }) => {
   const connectWebSocket = useCallback(() => {
     if (!userId) return;
 
-    // Limpiar temporizador previo de reconexión si existe
     if (reconnectTimeoutRef.current) {
       clearTimeout(reconnectTimeoutRef.current);
     }
 
     const WS_URL = `wss://app-mensajeria-backend.onrender.com/api/v1/ws/user/${userId}`;
-    // const WS_URL = `ws://10.0.2.2:8000/api/v1/ws/user/${userId}`;
     console.log('🔌 Conectando WS:', WS_URL);
 
     const socket = new WebSocket(WS_URL);
@@ -57,7 +55,6 @@ export const WebSocketProvider = ({ children }) => {
     };
 
     socket.onerror = (error) => {
-      // En React Native, el evento de error no entrega detalles por privacidad/seguridad del motor JS
       console.warn('⚠️ Error de conexión en WebSocket (Servidor apagado o inalcanzable)');
       setIsConnected(false);
     };
@@ -68,7 +65,6 @@ export const WebSocketProvider = ({ children }) => {
       );
       setIsConnected(false);
 
-      // Reintentar conexión automáticamente tras 5 segundos (Ideal para Cold Starts de Render)
       reconnectTimeoutRef.current = setTimeout(() => {
         console.log('🔄 Reintentando conexión WebSocket...');
         connectWebSocket();

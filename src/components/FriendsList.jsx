@@ -28,7 +28,6 @@ export default function FriendsList({ searchQuery = '' }) {
 
         const data = await response.json();
         setFollowingList(data);
-        console.log(data);
       } catch (error) {
         console.error('❌ Error obteniendo seguidos:', error);
       }
@@ -39,9 +38,6 @@ export default function FriendsList({ searchQuery = '' }) {
     }
   }, [token, searchQuery]);
 
-  // =========================================================
-  // 2. BÚSQUEDA REMOTA CON DEBOUNCE (Con /api/v1 corrigiendo el 404)
-  // =========================================================
   useEffect(() => {
     const query = searchQuery.trim();
 
@@ -64,10 +60,7 @@ export default function FriendsList({ searchQuery = '' }) {
         if (response.ok) {
           const data = await response.json();
           setSearchResults(data);
-
-          console.log(data);
         } else {
-          console.log('⚠️ Error en la respuesta:', response.status);
         }
       } catch (error) {
         console.error('❌ Error buscando usuarios:', error);
@@ -79,9 +72,6 @@ export default function FriendsList({ searchQuery = '' }) {
     return () => clearTimeout(delayDebounceFn);
   }, [searchQuery, token]);
 
-  // =========================================================
-  // 3. SELECCIONAR USUARIO Y GUARDAR BÚSQUEDA RECIENTE
-  // =========================================================
   const handleSelectUser = async (item) => {
     if (searchQuery.trim()) {
       fetch(`${HOST}search/recent/${item.id}`, {
@@ -98,9 +88,6 @@ export default function FriendsList({ searchQuery = '' }) {
     });
   };
 
-  // =========================================================
-  // RENDER ITEM DE CADA USUARIO
-  // =========================================================
   const renderChatItem = ({ item }) => {
     const avatar =
       item.avatar_url ||
@@ -129,7 +116,8 @@ export default function FriendsList({ searchQuery = '' }) {
           onPress={() =>
             navigation.navigate('ChatDetail', {
               id: item.conversation_id,
-              nombre: displayName,
+              name: displayName,
+              username: item.username,
               avatar: avatar,
               recipientId: item.id,
             })

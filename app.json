@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "my-expo-app",
+    "name": "Mensajeria",
     "slug": "my-expo-app",
     "version": "1.0.0",
     "web": {
@@ -9,18 +9,20 @@
     "experiments": {
       "tsconfigPaths": true
     },
+    "backgroundColor": "#000000", 
     "plugins": [
       [
         "expo-splash-screen",
         {
           "image": "./assets/splash.png",
-          "backgroundColor": "#ffffff"
+          "resizeMode": "contain",
+          "backgroundColor": "#000000" 
         }
       ]
     ],
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "assetBundlePatterns": [
       "**/*"
     ],
@@ -29,10 +31,11 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/splash.png",
+        "backgroundColor": "#000000" 
       },
-      "package": "com.santiago.myexpoapp"
+      "package": "com.santiago.myexpoapp",
+      "softwareKeyboardLayoutMode": "resize"
     },
     "extra": {
       "eas": {

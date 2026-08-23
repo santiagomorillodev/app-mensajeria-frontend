@@ -7,7 +7,7 @@ export default function ModalConfirmation({ visibility, setVisibility, message }
     if (visibility) {
       const timer = setTimeout(() => {
         setVisibility(false);
-      }, 1000); // Se cierra automáticamente tras 1 segundo
+      }, 1000);
 
       return () => clearTimeout(timer);
     }
@@ -21,7 +21,6 @@ export default function ModalConfirmation({ visibility, setVisibility, message }
       onRequestClose={() => setVisibility(false)}>
       <View className="flex-1 items-center justify-center bg-black/70 p-5">
         <View className="w-full max-w-sm items-center gap-3 rounded-2xl bg-neutral-800 p-6">
-          {/* Ícono de confirmación verde */}
           <Ionicons name="checkmark-circle" size={54} color="#22c55e" />
 
           <Text className="text-center text-base font-medium text-white">{message}</Text>
