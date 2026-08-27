@@ -127,19 +127,17 @@ export default function ChatList({ searchQuery = '' }) {
             });
           }
         }}
-        className={`flex-row items-center border-b border-slate-800 px-4 py-3 ${
-          isSelected ? 'bg-blue-900/60' : ''
-        }`}>
+        className={`elevation-lg mb-3 w-[95%] max-w-[95%] flex-row items-center rounded-3xl bg-white px-4 py-4 shadow shadow-black/70 ${isSelected ? 'bg-blue-900/60' : ''}`}>
         <Image
           source={{ uri: item.photo }}
           className=" mr-3 h-14 w-14 rounded-full bg-slate-700 "
         />
 
         <View className=" mr-2 flex-1">
-          <Text className=" mb-1 text-base font-semibold text-white " numberOfLines={1}>
+          <Text className=" font-poppins mb-1 text-base text-black " numberOfLines={1}>
             {item.name}
           </Text>
-          <Text className=" text-sm text-slate-400 " numberOfLines={1}>
+          <Text className="font-poppins text-sm text-slate-700 " numberOfLines={1}>
             {lastMessageContent}
           </Text>
         </View>
@@ -162,7 +160,7 @@ export default function ChatList({ searchQuery = '' }) {
   };
 
   return (
-    <View className="flex-1 bg-neutral-900">
+    <View className="w-full flex-1 items-center">
       {isSelectionMode && (
         <View className="flex-row items-center justify-between bg-blue-900 px-4 py-3 shadow-md">
           <View className="flex-row items-center">
@@ -181,6 +179,8 @@ export default function ChatList({ searchQuery = '' }) {
         data={filteredChats}
         keyExtractor={(item) => String(item.conversation_id)}
         renderItem={renderChatItem}
+        className=" w-full"
+        contentContainerStyle={{ alignItems: 'center' }}
         showsVerticalScrollIndicator={false}
       />
     </View>

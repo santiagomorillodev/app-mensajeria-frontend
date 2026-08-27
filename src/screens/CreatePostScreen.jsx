@@ -135,7 +135,7 @@ export default function CreatePostScreen() {
           paddingBottom: 40,
         }}>
         <View className="mb-6">
-          <Text className=" text-2xl font-bold text-white "> Crear publicación </Text>{' '}
+          <Text className=" font-poppinsSemiBold text-2xl text-white "> Crear publicación </Text>{' '}
           <Text className="mt-1 text-sm text-gray-400 ">Comparte algo con tus seguidores.</Text>
         </View>
 
@@ -275,8 +275,8 @@ export default function CreatePostScreen() {
 
               <Text
                 className="
+                  font-poppinsSemiBold
                   ml-3
-                  font-bold
                   text-white
                 ">
                 Publicando...
@@ -292,8 +292,8 @@ export default function CreatePostScreen() {
 
               <Text
                 className="
+                  font-poppinsSemiBold
                   ml-2
-                  font-bold
                   text-white
                 ">
                 Publicar

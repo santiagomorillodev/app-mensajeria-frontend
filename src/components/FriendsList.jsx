@@ -96,17 +96,25 @@ export default function FriendsList({ searchQuery = '' }) {
     const displayName = item.full_name || item.name || item.username;
 
     return (
-      <View className="w-full flex-row items-center justify-between border-b border-slate-800 px-4 py-3 active:bg-slate-800/60">
+      <View
+        className="mb-3 w-[95%] max-w-[95%] flex-row items-center justify-between rounded-3xl bg-white px-4 py-4 active:bg-slate-800/60"
+        style={{
+          elevation: 6,
+          shadowColor: '#000',
+          shadowOffset: { width: 0, height: 2 },
+          shadowOpacity: 0.2,
+          shadowRadius: 4,
+        }}>
         <TouchableOpacity
-          className="mr-3 flex-1 flex-row items-center"
+          className=" mr-3 flex-1 flex-row items-center "
           onPress={() => handleSelectUser(item)}>
           <Image source={{ uri: avatar }} className="mr-3 h-14 w-14 rounded-full bg-slate-700" />
 
           <View className="flex-1 justify-center">
-            <Text className="text-base font-semibold text-white" numberOfLines={1}>
+            <Text className="font-poppinsSemiBold text-base text-neutral-900" numberOfLines={1}>
               {item.username}
             </Text>
-            <Text className="mt-0.5 text-xs text-neutral-500" numberOfLines={1}>
+            <Text className="font-poppins mt-0.5 text-xs text-slate-700" numberOfLines={1}>
               {displayName}
             </Text>
           </View>
@@ -125,7 +133,7 @@ export default function FriendsList({ searchQuery = '' }) {
           <Ionicons
             name="chatbubble-ellipses"
             size={24}
-            color="white"
+            color="#111"
             className={searchQuery === '' ? '' : 'hidden'}
           />
         </TouchableOpacity>
@@ -137,7 +145,7 @@ export default function FriendsList({ searchQuery = '' }) {
   const dataToRender = isSearching ? searchResults : followingList;
 
   return (
-    <View className="w-full flex-1 bg-neutral-900">
+    <View className="w-full flex-1 gap-4">
       {loading ? (
         <View className="mt-6 items-center justify-center">
           <ActivityIndicator size="small" color="#60a5fa" />
@@ -149,6 +157,9 @@ export default function FriendsList({ searchQuery = '' }) {
             item.conversation_id ? `conv-${item.conversation_id}` : `user-${item.id}`
           }
           renderItem={renderChatItem}
+          className="w-full"
+          contentContainerStyle={{ alignItems: 'center' }}
+          removeClippedSubviews={false}
           showsVerticalScrollIndicator={false}
           ListEmptyComponent={
             isSearching ? (

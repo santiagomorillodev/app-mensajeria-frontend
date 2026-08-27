@@ -126,8 +126,8 @@ export default function LoginScreen({ navigation }) {
   };
 
   return (
-    <View className="flex-1 items-center justify-center bg-neutral-900 p-5">
-      <StatusBar barStyle="light-content" backgroundColor="#171717" />
+    <View className="flex-1 items-center justify-center bg-slate-200 p-5">
+      <StatusBar barStyle="dark-content" backgroundColor="#171717" />
 
       <Modal
         animationType="fade"
@@ -137,20 +137,20 @@ export default function LoginScreen({ navigation }) {
         <View className="flex-1 items-center justify-center bg-black/60 p-5">
           <View className="w-full max-w-sm rounded-2xl bg-white p-6 text-center shadow-xl">
             <View className="mx-auto mb-4 h-12 w-12 items-center justify-center rounded-full bg-green-100">
-              <Text className="text-xl text-green-600">✓</Text>
+              <Text className="font-poppins text-xl text-green-600">✓</Text>
             </View>
 
-            <Text className="mb-2 text-center text-xl font-bold text-neutral-800">
+            <Text className="font-poppins mb-2 text-center text-xl  text-neutral-800">
               ¡Cuenta Creada!
             </Text>
-            <Text className="mb-6 text-center text-sm text-neutral-600">
+            <Text className="font-poppins mb-6 text-center text-sm text-neutral-600">
               Tu cuenta se ha creado correctamente. Por favor, inicia sesión para continuar.
             </Text>
 
             <Pressable
               className="w-full rounded-lg bg-blue-500 py-3 active:bg-blue-700"
               onPress={handleCloseModalAndGoToLogin}>
-              <Text className="text-center font-semibold text-white">Ir al Login</Text>
+              <Text className="font-poppins text-center  text-white">Ir al Login</Text>
             </Pressable>
           </View>
         </View>
@@ -158,10 +158,10 @@ export default function LoginScreen({ navigation }) {
 
       {isLoginView ? (
         <View className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-md">
-          <Text className="mb-6 text-center text-2xl font-bold">Iniciar Sesión</Text>
+          <Text className="font-poppinsBold mb-6 text-center text-2xl">Iniciar Sesión</Text>
 
           <TextInput
-            className="mb-4 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-neutral-800 focus:border-blue-500"
+            className="font-poppins mb-4 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-neutral-800 focus:border-blue-500"
             placeholder="Usuario"
             placeholderTextColor="#94a3b8"
             autoCapitalize="none"
@@ -170,7 +170,7 @@ export default function LoginScreen({ navigation }) {
           />
 
           <TextInput
-            className="mb-4 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-neutral-800 focus:border-blue-500"
+            className="font-poppins mb-4 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-neutral-800 focus:border-blue-500"
             placeholder="Contraseña"
             placeholderTextColor="#94a3b8"
             secureTextEntry
@@ -181,9 +181,9 @@ export default function LoginScreen({ navigation }) {
           />
 
           <View className="flex-row justify-center">
-            <Text className="text-neutral-600">¿No tienes una cuenta?</Text>
+            <Text className="font-poppins text-neutral-600">¿No tienes una cuenta?</Text>
             <TouchableOpacity onPress={() => setIsLoginView(false)}>
-              <Text className="font-bold text-blue-500"> Regístrate</Text>
+              <Text className="font-poppinsBold text-blue-500"> Regístrate</Text>
             </TouchableOpacity>
           </View>
 
@@ -197,19 +197,19 @@ export default function LoginScreen({ navigation }) {
               <View className="flex-row items-center">
                 <ActivityIndicator size="small" color="white" />
 
-                <Text className="ml-2 font-semibold text-white">Iniciando sesión...</Text>
+                <Text className="font-poppinsBold ml-2 text-white">Iniciando sesión...</Text>
               </View>
             ) : (
-              <Text className="font-semibold text-white">Ingresar</Text>
+              <Text className="font-poppins text-white">Ingresar</Text>
             )}
           </Pressable>
         </View>
       ) : (
         <View className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-md">
-          <Text className="mb-6 text-center text-2xl font-bold">Crear Cuenta</Text>
+          <Text className="font-poppinsBold mb-6 text-center text-2xl ">Crear Cuenta</Text>
 
           <TextInput
-            className="mb-3 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-neutral-800 focus:border-blue-500"
+            className="font-poppins mb-3 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-neutral-800 focus:border-blue-500"
             placeholder="Nombre completo"
             placeholderTextColor="#94a3b8"
             value={name}
@@ -217,10 +217,10 @@ export default function LoginScreen({ navigation }) {
           />
 
           <View className="mb-3">
-            <Text className="mb-1 text-xs font-semibold text-neutral-600">Fecha de Nacimiento</Text>
+            <Text className="font-poppins mb-1 text-xs  text-neutral-600">Fecha de Nacimiento</Text>
             <View className="flex-row gap-2">
               <TextInput
-                className="flex-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-3 text-center text-neutral-800 focus:border-blue-500"
+                className="font-poppins flex-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-3 text-center text-neutral-800 focus:border-blue-500"
                 placeholder="Día"
                 placeholderTextColor="#94a3b8"
                 keyboardType="number-pad"
@@ -229,7 +229,7 @@ export default function LoginScreen({ navigation }) {
                 onChangeText={handleDayChange}
               />
               <TextInput
-                className="flex-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-3 text-center text-neutral-800 focus:border-blue-500"
+                className="font-poppins flex-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-3 text-center text-neutral-800 focus:border-blue-500"
                 placeholder="Mes"
                 placeholderTextColor="#94a3b8"
                 keyboardType="number-pad"
@@ -238,7 +238,7 @@ export default function LoginScreen({ navigation }) {
                 onChangeText={handleMonthChange}
               />
               <TextInput
-                className="flex-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-3 text-center text-neutral-800 focus:border-blue-500"
+                className="font-poppins flex-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-3 text-center text-neutral-800 focus:border-blue-500"
                 placeholder="Año"
                 placeholderTextColor="#94a3b8"
                 keyboardType="number-pad"
@@ -249,14 +249,14 @@ export default function LoginScreen({ navigation }) {
             </View>
 
             {calculatedAge !== null && (
-              <Text className="mt-1 text-right text-xs font-semibold text-blue-600">
+              <Text className="font-poppins mt-1 text-right text-xs  text-blue-600">
                 Edad calculada: {calculatedAge} años
               </Text>
             )}
           </View>
 
           <TextInput
-            className="mb-3 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-neutral-800 focus:border-blue-500"
+            className="font-poppins mb-3 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-neutral-800 focus:border-blue-500"
             placeholder="Correo electrónico"
             placeholderTextColor="#94a3b8"
             keyboardType="email-address"
@@ -266,7 +266,7 @@ export default function LoginScreen({ navigation }) {
           />
 
           <TextInput
-            className="mb-3 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-neutral-800 focus:border-blue-500"
+            className="font-poppins mb-3 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-neutral-800 focus:border-blue-500"
             placeholder="Nombre de usuario"
             placeholderTextColor="#94a3b8"
             autoCapitalize="none"
@@ -275,7 +275,7 @@ export default function LoginScreen({ navigation }) {
           />
 
           <TextInput
-            className="mb-4 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-neutral-800 focus:border-blue-500"
+            className="font-poppins mb-4 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-neutral-800 focus:border-blue-500"
             placeholder="Contraseña"
             placeholderTextColor="#94a3b8"
             secureTextEntry
@@ -286,16 +286,16 @@ export default function LoginScreen({ navigation }) {
           />
 
           <View className="flex-row justify-center">
-            <Text className="text-neutral-600">¿Ya tienes una cuenta?</Text>
+            <Text className="font-poppins text-neutral-600">¿Ya tienes una cuenta?</Text>
             <TouchableOpacity onPress={() => setIsLoginView(true)}>
-              <Text className="font-bold text-blue-500"> Iniciar sesión</Text>
+              <Text className="font-poppinsBold  text-blue-500"> Iniciar sesión</Text>
             </TouchableOpacity>
           </View>
 
           <Pressable
             className="mb-2 mt-5 w-full items-center rounded-lg bg-blue-500 py-3 active:bg-blue-700"
             onPress={handleRegister}>
-            <Text className="font-semibold text-white">Registrarse</Text>
+            <Text className="font-poppinsBold  text-white">Registrarse</Text>
           </Pressable>
         </View>
       )}

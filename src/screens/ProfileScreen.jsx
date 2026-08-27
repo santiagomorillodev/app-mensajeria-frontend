@@ -20,6 +20,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { File } from 'expo-file-system';
 import Post from '../components/Post';
 import ModalConfirmation from '../Modal/ModalConfirmation';
+import { LinearGradient } from 'expo-linear-gradient';
 
 export default function ProfileScreen() {
   const { userId, token, HOST } = useAuth();
@@ -272,7 +273,7 @@ export default function ProfileScreen() {
   };
 
   return (
-    <View className="flex-1 bg-neutral-900">
+    <View className="flex-1 bg-slate-200">
       <FlatList
         data={posts}
         keyExtractor={(item, index) => item.id?.toString() || index.toString()}
@@ -284,7 +285,6 @@ export default function ProfileScreen() {
             loading={loading}
             showModal={showModal}
             setShowModal={setShowModal}
-            showCreatePostModal={showCreatePostModal}
             setShowCreatePostModal={setShowCreatePostModal}
             updatingImage={updatingImage}
             handlePickAndUpload={handlePickAndUpload}
@@ -311,6 +311,7 @@ export default function ProfileScreen() {
       <Modal
         animationType="slide"
         transparent={true}
+        statusBarTranslucent={true}
         visible={showCreatePostModal}
         onRequestClose={() => {
           if (!creatingPost) setShowCreatePostModal(false);
@@ -322,7 +323,7 @@ export default function ProfileScreen() {
           style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.7)' }}>
           <View className="rounded-t-3xl bg-neutral-800 p-5">
             <View className="mb-5 flex-row items-center justify-between">
-              <Text className="text-xl font-bold text-white">Crear publicación</Text>
+              <Text className="font-poppinsSemiBold text-xl text-white">Crear publicación</Text>
               <TouchableOpacity
                 disabled={creatingPost}
                 onPress={() => setShowCreatePostModal(false)}>
@@ -375,7 +376,7 @@ export default function ProfileScreen() {
                 {creatingPost ? (
                   <ActivityIndicator color="#fff" />
                 ) : (
-                  <Text className="font-bold text-white">Publicar</Text>
+                  <Text className="font-poppinsSemiBold text-white">Publicar</Text>
                 )}
               </TouchableOpacity>
             </View>
@@ -398,23 +399,19 @@ function ProfileHeader({
   handlePickAndUpload,
 }) {
   return (
-    <View>
+    <View className="w-full overflow-hidden bg-slate-200">
       <Modal
         animationType="fade"
         transparent={true}
+        statusBarTranslucent={true}
         visible={showModal}
         onRequestClose={() => setShowModal(false)}>
         <View className="flex-1 items-center justify-center bg-black/70 p-5">
           <View className="w-full max-w-sm gap-4 rounded-2xl bg-neutral-800 p-6">
             <ImageBackground
-              source={{ uri: dataUser.banner_url }}
+              source={{ uri: dataUser.avatar_url }}
               resizeMode="cover"
-              className="h-44 w-full items-center justify-end overflow-hidden rounded-xl p-4">
-              <Image
-                source={{ uri: dataUser.avatar_url }}
-                className="h-24 w-24 rounded-full border-2 border-white bg-slate-700"
-              />
-            </ImageBackground>
+              className="h-44 w-full items-center justify-end overflow-hidden rounded-xl p-4"></ImageBackground>
 
             <Text className="text-center text-sm text-gray-300">
               ¿Quieres cambiar tu foto o tu fondo de perfil?
@@ -427,17 +424,11 @@ function ProfileHeader({
               </View>
             ) : (
               <>
-                <View className="flex-row gap-3">
+                <View className="w-full flex-row justify-center gap-3">
                   <TouchableOpacity
                     className="flex-1 items-center justify-center rounded-xl bg-blue-500 py-3"
                     onPress={() => handlePickAndUpload('avatar')}>
                     <Text className="font-semibold text-white">Foto de perfil</Text>
-                  </TouchableOpacity>
-
-                  <TouchableOpacity
-                    className="flex-1 items-center justify-center rounded-xl bg-blue-500 py-3"
-                    onPress={() => handlePickAndUpload('banner')}>
-                    <Text className="font-semibold text-white">Banner</Text>
                   </TouchableOpacity>
                 </View>
 
@@ -450,46 +441,68 @@ function ProfileHeader({
         </View>
       </Modal>
 
-      <ImageBackground
-        source={{ uri: dataUser.banner_url }}
-        resizeMode="cover"
-        className="h-48 w-full justify-end overflow-hidden p-4">
-        <TouchableOpacity onPress={() => setShowModal(true)}>
-          <Image
-            source={{ uri: dataUser.avatar_url }}
-            className="mr-3 h-32 w-32 rounded-full border-2 border-neutral-900 bg-slate-700"
+      <TouchableOpacity onPress={() => setShowModal(true)}>
+        <ImageBackground
+          source={{ uri: dataUser.avatar_url }}
+          resizeMode="cover"
+          className="h-96 w-full justify-end p-4">
+          <LinearGradient
+            colors={['rgba(0,0,0,0.7)', 'transparent']}
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 120,
+            }}
           />
-        </TouchableOpacity>
-      </ImageBackground>
+        </ImageBackground>
+      </TouchableOpacity>
 
-      <View className="px-4">
-        <Text className="mt-2 text-xl font-semibold text-white">
+      <View className="-mt-8 rounded-t-[40px] bg-slate-200 px-4 pt-6 shadow-2xl">
+        <Text className="font-poppinsSemiBold mt-2 text-xl text-neutral-800">
           {dataUser.name} {dataUser.age}
         </Text>
 
         <View className="mt-2 flex-row gap-7">
-          <View>
-            <Text className="font-bold text-white">{dataUser.followers_count || 0}</Text>
-            <Text className="text-lg text-gray-400">seguidores</Text>
+          <View className="">
+            <Text className="font-poppinsSemiBold text-neutral-800">
+              {dataUser.followers_count || 0}
+            </Text>
+            <Text className="font-roboto text-lg text-gray-400">seguidores</Text>
           </View>
 
-          <View>
-            <Text className="font-bold text-white">{dataUser.following_count || 0}</Text>
-            <Text className="text-lg text-gray-400">siguiendo</Text>
+          <View className="">
+            <Text className="font-poppinsSemiBold text-neutral-800">
+              {dataUser.following_count || 0}
+            </Text>
+            <Text className="font-roboto text-lg text-gray-400">siguiendo</Text>
           </View>
         </View>
 
         {dataUser.description ? (
-          <Text className="mb-5 mt-3 text-lg font-semibold text-white">{dataUser.description}</Text>
+          <Text className="mb-5 mt-3 text-lg font-semibold text-neutral-800">
+            {dataUser.description}
+          </Text>
         ) : (
           <View className="mb-5 mt-3" />
         )}
 
-        <View className="mb-3 flex-row items-center justify-between border-b border-gray-400 pb-2">
-          <Text className="text-xl font-bold text-white">Post</Text>
-          <TouchableOpacity onPress={() => setShowCreatePostModal(true)}>
-            <Ionicons name="add-circle-outline" size={30} color="#fff" />
+        <View className="mb-4 flex w-full flex-row justify-between px-5">
+          <TouchableOpacity
+            className="elevation-lg w-2/5 items-center rounded-3xl bg-neutral-800 px-4 py-2 shadow shadow-black/70"
+            onPress={() => setShowModal(true)}>
+            <Text className="text-lg font-semibold text-blue-200">cambiar foto</Text>
           </TouchableOpacity>
+          <TouchableOpacity
+            className="elevation-lg w-2/5 items-center rounded-3xl bg-blue-200 px-4 py-2 shadow shadow-black/70"
+            onPress={() => setShowCreatePostModal(true)}>
+            <Text className="text-lg font-semibold">Publicar</Text>
+          </TouchableOpacity>
+        </View>
+
+        <View className="mb-3 flex-row items-center justify-between border-b border-gray-400 pb-2">
+          <Text className="font-poppinsSemiBold text-xl text-neutral-800">Post</Text>
         </View>
 
         {loading && <ActivityIndicator size="small" color="#9ca3af" className="mt-4" />}

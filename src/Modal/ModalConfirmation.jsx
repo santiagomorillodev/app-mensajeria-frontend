@@ -17,6 +17,7 @@ export default function ModalConfirmation({ visibility, setVisibility, message }
     <Modal
       animationType="fade"
       transparent={true}
+      statusBarTranslucent={true}
       visible={visibility}
       onRequestClose={() => setVisibility(false)}>
       <View className="flex-1 items-center justify-center bg-black/70 p-5">

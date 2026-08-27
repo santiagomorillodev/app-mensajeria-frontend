@@ -19,39 +19,43 @@ export default function SettingsScreen() {
   const userName = currentUser?.name ?? 'Usuario';
 
   return (
-    <View className="flex-1 bg-neutral-900">
+    <View className="flex-1 gap-5 bg-slate-200 px-3 py-5">
       <TouchableOpacity
-        className="border-b border-neutral-800 px-4 py-4 active:bg-neutral-800/50"
+        className=" elevation-lg rounded-3xl bg-white px-4 py-4 shadow shadow-black active:bg-neutral-800/50"
         onPress={() => setActiveModal('email')}>
-        <Text className="text-lg font-semibold text-white">Cambiar correo electrónico</Text>
-        <Text className="mt-1 text-sm text-neutral-400">
+        <Text className="font-poppinsSemiBold text-lg text-neutral-800">
+          Cambiar correo electrónico
+        </Text>
+        <Text className="font-poppins mt-1 text-sm text-neutral-600">
           En esta sección puedes hacer el cambio de tu correo electrónico
         </Text>
       </TouchableOpacity>
 
       <TouchableOpacity
-        className="border-b border-neutral-800 px-4 py-4 active:bg-neutral-800/50"
+        className=" elevation-lg rounded-3xl bg-white px-4 py-4 shadow shadow-black/70 active:bg-neutral-800/50"
         onPress={() => setActiveModal('password')}>
-        <Text className="text-lg font-semibold text-white">Cambiar contraseña</Text>
-        <Text className="mt-1 text-sm text-neutral-400">
+        <Text className="font-poppinsSemiBold text-lg text-neutral-800">Cambiar contraseña</Text>
+        <Text className="font-poppins mt-1 text-sm text-neutral-600">
           En esta sección puedes hacer el cambio de tu contraseña
         </Text>
       </TouchableOpacity>
 
       <TouchableOpacity
-        className="border-b border-neutral-800 px-4 py-4 active:bg-neutral-800/50"
+        className=" elevation-lg rounded-3xl bg-white px-4 py-4 shadow shadow-black/70 active:bg-neutral-800/50"
         onPress={() => setActiveModal('username')}>
-        <Text className="text-lg font-semibold text-white">Cambiar nombre de usuario</Text>
-        <Text className="mt-1 text-sm text-neutral-400">
+        <Text className="font-poppinsSemiBold text-lg text-neutral-800">
+          Cambiar nombre de usuario
+        </Text>
+        <Text className="font-poppins mt-1 text-sm text-neutral-600">
           Actualiza tu identificador visible en la plataforma
         </Text>
       </TouchableOpacity>
 
       <TouchableOpacity
-        className="border-b border-neutral-800 px-4 py-4 active:bg-neutral-800/50"
+        className=" elevation-lg rounded-3xl bg-white px-4 py-4 shadow shadow-black/70 active:bg-neutral-800/50"
         onPress={() => setActiveModal('deleteAccount')}>
-        <Text className="text-lg font-semibold text-white">Eliminar cuenta</Text>
-        <Text className="mt-1 text-sm text-neutral-400">
+        <Text className="font-poppinsSemiBold text-lg text-neutral-800">Eliminar cuenta</Text>
+        <Text className="font-poppins mt-1 text-sm text-neutral-600">
           Aqui puedes borrar permanentemente tu cuenta
         </Text>
       </TouchableOpacity>

@@ -52,7 +52,12 @@ export default function ModalDeleteAccount({ username, visible, onClose, token, 
   };
 
   return (
-    <Modal animationType="slide" transparent={true} visible={visible} onRequestClose={handleClose}>
+    <Modal
+      animationType="slide"
+      transparent={true}
+      statusBarTranslucent={true}
+      visible={visible}
+      onRequestClose={handleClose}>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         className="flex-1">

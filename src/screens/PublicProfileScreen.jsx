@@ -11,6 +11,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../contexts/TokenContext';
 import { useNavigation } from '@react-navigation/native';
+import { LinearGradient } from 'expo-linear-gradient';
 
 export default function PublicProfileScreen({ route }) {
   const { id } = route.params;
@@ -47,6 +48,11 @@ export default function PublicProfileScreen({ route }) {
     fetchUser();
   }, [id, HOST, token]);
 
+  function capitalizeFirstLetter(str) {
+    if (!str) return '';
+    return str.charAt(0).toUpperCase() + str.slice(1);
+  }
+
   const handleLike = async (postId) => {
     try {
       const response = await fetch(`${HOST}like`, {
@@ -70,7 +76,7 @@ export default function PublicProfileScreen({ route }) {
             post.id === postId
               ? {
                   ...post,
-                  is_liked: !post.is_liked, // 👈 Alterna entre true y false al hacer click
+                  is_liked: !post.is_liked,
                   likes_count: post.is_liked ? post.likes_count - 1 : post.likes_count + 1,
                 }
               : post
@@ -132,53 +138,61 @@ export default function PublicProfileScreen({ route }) {
   };
 
   const renderProfileHeader = () => (
-    <View>
+    <View className="flex-1">
       <ImageBackground
-        source={{ uri: publicUser?.banner }}
+        source={{ uri: publicUser?.photo }}
         resizeMode="cover"
-        className="h-48 w-full justify-end overflow-hidden bg-slate-800 p-4">
-        <Image
-          source={{ uri: publicUser?.photo }}
-          className="mr-3 h-32 w-32 rounded-full border-4 border-neutral-900 bg-slate-700"
+        className="h-96 w-full justify-end overflow-hidden p-4">
+        <LinearGradient
+          colors={['rgba(0,0,0,0.7)', 'transparent']}
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: 120,
+          }}
         />
       </ImageBackground>
 
-      <View className="px-4">
-        <Text className="mt-2 text-xl font-semibold text-white">
-          {publicUser?.name} {publicUser?.age ? `, ${publicUser.age}` : ''}
+      <View className="-mt-8 rounded-t-[40px] bg-slate-200 px-4 pt-6">
+        <Text className="font-poppinsSemiBold mt-2 text-xl text-neutral-800">
+          {capitalizeFirstLetter(publicUser?.name)} {publicUser?.age ? `, ${publicUser.age}` : ''}
         </Text>
 
-        <View className="mt-3 flex-row gap-7">
+        <View className="mt-2 flex-row gap-7">
           <View className="flex-row items-center gap-1">
-            <Text className="font-bold text-white">{publicUser?.likes_given || 0}</Text>
+            <Text className="font-bold text-neutral-800">{publicUser?.likes_given || 0}</Text>
             <Text className="text-base text-gray-400">likes dados</Text>
           </View>
         </View>
 
-        <View className="flex-row gap-8">
+        <View className="my-3 flex-row gap-4">
           <TouchableOpacity
-            className={`${publicUser.is_following === true ? 'my-4 w-40 rounded-2xl bg-neutral-800' : 'my-4 w-40 rounded-2xl bg-blue-500'}`}
+            className={`${publicUser?.is_following === true ? 'flex-1 items-center rounded-3xl bg-neutral-800 py-3' : 'flex-1 items-center rounded-3xl bg-blue-500 py-3'}`}
             onPress={handleFollow}>
-            <Text className="px-5 py-3 text-center text-white">
-              {publicUser.is_following === true ? 'dejar de seguir' : 'seguir'}
+            <Text className="font-poppinsSemiBold text-white">
+              {publicUser?.is_following === true ? 'Dejar de seguir' : 'Seguir'}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
-            className="my-4 w-40 rounded-2xl bg-neutral-800"
+            className="flex-1 items-center rounded-3xl bg-neutral-800 py-3"
             onPress={handleConversation}>
-            <Text className="px-5 py-3 text-center text-white">Enviar mensaje</Text>
+            <Text className="font-poppinsSemiBold text-white">Enviar mensaje</Text>
           </TouchableOpacity>
         </View>
 
         {publicUser?.description ? (
-          <Text className="mb-4 mt-3 text-base text-white">{publicUser.description}</Text>
+          <Text className="font-poppinsSemiBold mb-5 mt-3 text-lg text-neutral-800">
+            {publicUser.description}
+          </Text>
         ) : (
-          <View className="mb-4 mt-3" />
+          <View className="mb-5 mt-3" />
         )}
 
-        <Text className="mb-3 border-b border-gray-700 pb-2 text-xl font-bold text-white">
-          Posts
-        </Text>
+        <View className="mb-3 flex-row items-center justify-between border-b border-gray-400 pb-2">
+          <Text className="text-xl font-bold text-neutral-800">Post</Text>
+        </View>
 
         {loading && <ActivityIndicator size={'small'} color={'#9ca3af'} className="mt-4" />}
       </View>
@@ -194,7 +208,7 @@ export default function PublicProfileScreen({ route }) {
   }
 
   return (
-    <View className="flex-1 bg-neutral-900">
+    <View className="flex-1 bg-slate-200">
       <FlatList
         data={publicUser?.posts || []}
         keyExtractor={(item, index) => item.id?.toString() || index.toString()}
@@ -210,35 +224,43 @@ export default function PublicProfileScreen({ route }) {
           const isLiked = item.is_liked === true;
 
           return (
-            <View className="mb-8 gap-3 px-4">
-              <View className="flex-row items-center">
-                <Image
-                  source={{ uri: publicUser?.photo }}
-                  className="mr-3 h-10 w-10 rounded-full bg-slate-700"
-                />
-                <Text className="text-base font-bold text-white">{publicUser?.name}</Text>
-              </View>
+            <View className="mb-6 px-4">
+              <View className="elevation-lg rounded-3xl bg-white p-4 shadow shadow-black/70">
+                <View className="mb-3 flex-row items-center justify-between">
+                  <View className="flex-row items-center">
+                    <Image
+                      source={{ uri: publicUser?.photo }}
+                      className="mr-3 h-12 w-12 rounded-full bg-slate-300"
+                    />
+                    <Text className="text-lg font-bold text-neutral-900">
+                      {capitalizeFirstLetter(publicUser?.name)}
+                    </Text>
+                  </View>
+                </View>
 
-              {item.image_url && (
-                <Image
-                  source={{ uri: item.image_url }}
-                  className="aspect-square w-full rounded-lg bg-slate-800"
-                  resizeMode="cover"
-                />
-              )}
+                {item.content && (
+                  <Text className="font-poppinsSemiBold mb-3 text-neutral-800">{item.content}</Text>
+                )}
 
-              <View className="flex-row items-center gap-2">
-                <TouchableOpacity onPress={() => handleLike(item.id)}>
-                  <Ionicons
-                    name={isLiked ? 'heart' : 'heart-outline'}
-                    size={24}
-                    color={isLiked ? '#ef4444' : '#fff'}
+                {item.image_url && (
+                  <Image
+                    source={{ uri: item.image_url }}
+                    className="aspect-square w-full rounded-2xl bg-slate-300"
+                    resizeMode="cover"
                   />
-                </TouchableOpacity>
-                <Text className="font-bold text-white">{item.likes_count}</Text>
-              </View>
+                )}
 
-              {item.content && <Text className="text-base text-white">{item.content}</Text>}
+                <View className="mt-3 flex-row items-center gap-2">
+                  <TouchableOpacity onPress={() => handleLike(item.id)}>
+                    <Ionicons
+                      name={isLiked ? 'heart' : 'heart-outline'}
+                      size={24}
+                      color={isLiked ? '#ef4444' : '#1f2937'}
+                    />
+                  </TouchableOpacity>
+                  <Text className="font-poppinsSemiBold text-neutral-900">{item.likes_count}</Text>
+                </View>
+              </View>
             </View>
           );
         }}
